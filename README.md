@@ -1,0 +1,36 @@
+# mcp-winutils
+
+MCP server berisi util Windows harian untuk AI agent. Tanpa dependency selain MCP SDK — semua lewat PowerShell bawaan.
+
+Repo ini juga kendaraan commit harian: tiap hari nambah/perbaiki tool yang **beneran kepake**, bukan commit kosong.
+
+## Tools
+
+| Tool | Fungsi |
+|------|--------|
+| `notify` | Toast notification Windows (penanda tugas panjang selesai) |
+| `clipboard_read` | Baca clipboard (teks) |
+| `clipboard_write` | Tulis clipboard |
+| `list_ports` | Port TCP yang listen + proses pemiliknya (opsional filter `port`) |
+| `kill_port` | Matikan proses yang listen di port tertentu ("port already in use") |
+
+## Jalan
+
+```sh
+npm install
+npm run smoke   # e2e: spawn server, panggil semua tool
+```
+
+## Config opencode
+
+```json
+"winutils": {
+  "type": "local",
+  "command": ["node", "C:/Users/Gynda/source/repos/mcp-winutils/index.js"]
+}
+```
+
+## Catatan
+
+- Output PowerShell di-encode base64 karena PowerShell 5.1 menulis stdout pakai codepage sistem, bukan UTF-8.
+- `kill_port` hanya menyentuh proses yang benar-benar listen di port itu.
